@@ -37,6 +37,8 @@ __version__ = _version_module._get_version_for_build()
 _jax_version = _version_module._version  # JAX version, with no .dev suffix.
 _cmdclass = _version_module._get_cmdclass(project_name)
 _minimum_jaxlib_version = _version_module._minimum_jaxlib_version
+_jax_version_parts = _jax_version.split('.')
+_jax_version_upper = f"{_jax_version_parts[0]}.{int(_jax_version_parts[1]) + 1}"
 
 # If this is a pre-release ("rc" wheels), append "rc0" to
 # _minimum_jaxlib_version and _current_jaxlib_version so that we are able to
@@ -61,7 +63,7 @@ setup(
     package_data={'jax': ['py.typed', "*.pyi", "**/*.pyi"]},
     python_requires='>=3.11',
     install_requires=[
-        f'jaxlib >={_minimum_jaxlib_version}, <={_jax_version}',
+        # f'jaxlib >={_minimum_jaxlib_version}, <{_jax_version_upper}',
         'ml_dtypes>=0.5.0',
         'numpy>=2.0',
         'opt_einsum',
@@ -81,42 +83,42 @@ setup(
         # Cloud TPU VM jaxlib can be installed via:
         # $ pip install "jax[tpu]"
         'tpu': [
-          f'jaxlib>={_current_jaxlib_version},<={_jax_version}',
+          f'jaxlib>={_current_jaxlib_version},<{_jax_version_upper}',
           f'libtpu=={_libtpu_version}',
           'requests',  # necessary for jax.distributed.initialize
         ],
 
         'cuda': [
-          f"jaxlib>={_current_jaxlib_version},<={_jax_version}",
-          f"jax-cuda12-plugin[with-cuda]>={_current_jaxlib_version},<={_jax_version}",
+          f"jaxlib>={_current_jaxlib_version},<{_jax_version_upper}",
+          f"jax-cuda12-plugin[with-cuda]>={_current_jaxlib_version},<{_jax_version_upper}",
         ],
 
         'cuda12': [
-          f"jaxlib>={_current_jaxlib_version},<={_jax_version}",
-          f"jax-cuda12-plugin[with-cuda]>={_current_jaxlib_version},<={_jax_version}",
+          f"jaxlib>={_current_jaxlib_version},<{_jax_version_upper}",
+          f"jax-cuda12-plugin[with-cuda]>={_current_jaxlib_version},<{_jax_version_upper}",
         ],
 
         'cuda13': [
-          f"jaxlib>={_current_jaxlib_version},<={_jax_version}",
-          f"jax-cuda13-plugin[with-cuda]>={_current_jaxlib_version},<={_jax_version}",
+          f"jaxlib>={_current_jaxlib_version},<{_jax_version_upper}",
+          f"jax-cuda13-plugin[with-cuda]>={_current_jaxlib_version},<{_jax_version_upper}",
         ],
 
         # Target that does not depend on the CUDA pip wheels, for those who want
         # to use a preinstalled CUDA.
         'cuda12-local': [
-          f"jaxlib>={_current_jaxlib_version},<={_jax_version}",
-          f"jax-cuda12-plugin>={_current_jaxlib_version},<={_jax_version}",
+          f"jaxlib>={_current_jaxlib_version},<{_jax_version_upper}",
+          f"jax-cuda12-plugin>={_current_jaxlib_version},<{_jax_version_upper}",
         ],
 
         'cuda13-local': [
-          f"jaxlib>={_current_jaxlib_version},<={_jax_version}",
-          f"jax-cuda13-plugin>={_current_jaxlib_version},<={_jax_version}",
+          f"jaxlib>={_current_jaxlib_version},<{_jax_version_upper}",
+          f"jax-cuda13-plugin>={_current_jaxlib_version},<{_jax_version_upper}",
         ],
 
         # ROCm support for ROCm 7.0 and above.
         'rocm': [
-          f"jaxlib>={_current_jaxlib_version},<={_jax_version}",
-          f"jax-rocm7-plugin>={_current_jaxlib_version},<={_jax_version}",
+          f"jaxlib>={_current_jaxlib_version},<{_jax_version_upper}",
+          f"jax-rocm7-plugin>={_current_jaxlib_version},<{_jax_version_upper}",
         ],
 
         # For automatic bootstrapping distributed jobs in Kubernetes
